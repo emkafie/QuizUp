@@ -1,8 +1,8 @@
-import { useState } from "react";
-import { LogIn } from "lucide-react";
+import { useState } from 'react';
+import { LogIn } from 'lucide-react';
 
 const LoginView = ({ onStart }: { onStart: (name: string) => void }) => {
-  const [name, setName] = useState("");
+  const [name, setName] = useState('');
   return (
     <div className="min-h-screen bg-slate-50 flex items-center justify-center p-4">
       <div className="max-w-md w-full bg-white rounded-2xl shadow-xl p-8 border border-slate-100 text-center">
@@ -10,19 +10,14 @@ const LoginView = ({ onStart }: { onStart: (name: string) => void }) => {
           <LogIn className="text-white w-8 h-8" />
         </div>
         <h1 className="text-2xl font-bold text-slate-800 mb-2">QuizUp</h1>
-        <p className="text-slate-500 mb-8">Masukan nama Anda untuk memulai ujian.</p>
-        <form
-          onSubmit={(e) => {
-            e.preventDefault();
-            onStart(name);
-          }}
-          className="space-y-4"
-        >
-          <input
-            type="text"
-            className="w-full px-4 py-3 border border-slate-200 rounded-xl focus:ring-2 focus:ring-blue-500 outline-none transition-all text-center text-lg"
-            placeholder="Siapa nama Anda?"
+        <p className="text-slate-500 mb-8">Masukan nama Anda untuk memulai kuis.</p>
+        <form onSubmit={(e) => { e.preventDefault(); onStart(name); }} className="space-y-4">
+          <input 
+            type="text" 
+            className="w-full text-slate-800 px-4 py-3 border border-slate-200 rounded-xl focus:ring-2 focus:ring-blue-500 outline-none transition-all text-start text-lg"
+            placeholder="Hai, Siapa Namamu?"
             value={name}
+            name="name"
             onChange={(e) => setName(e.target.value)}
             required
           />
@@ -34,3 +29,5 @@ const LoginView = ({ onStart }: { onStart: (name: string) => void }) => {
     </div>
   );
 };
+
+export default LoginView;

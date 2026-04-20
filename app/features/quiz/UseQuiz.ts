@@ -1,11 +1,11 @@
 import { useState, useEffect, useCallback } from 'react';
 import QuizService from './QuizService';
 
-export default function useQuizController() {
-  const [user, setUser] = useState(null);
-  const [questions, setQuestions] = useState([]);
+export default function useQuiz() {
+  const [user, setUser] = useState<any>(null);
+  const [questions, setQuestions] = useState<any[]>([]);
   const [currentIndex, setCurrentIndex] = useState(0);
-  const [answers, setAnswers] = useState([]);
+  const [answers, setAnswers] = useState<any[]>([]);
   const [timer, setTimer] = useState(120);
   const [status, setStatus] = useState('login');
 
@@ -14,7 +14,7 @@ export default function useQuizController() {
     QuizService.clearState();
   }, []);
 
-  const startNewQuiz = async (userName: string) => {
+  const startNewQuiz = async (userName: any) => {
     setUser(userName);
     setStatus('loading');
     try {
@@ -65,13 +65,15 @@ export default function useQuizController() {
   }, [user, questions, currentIndex, answers, timer, status]);
 
   useEffect(() => {
-    let interval = null;
+    let interval: any;
     if (status === 'active' && timer > 0) {
       interval = setInterval(() => setTimer(t => t - 1), 1000);
     } else if (timer === 0 && status === 'active') {
       finishQuiz();
     }
-    return () => clearInterval(interval);
+    return () => {
+      if (interval) clearInterval(interval);
+    };
   }, [status, timer, finishQuiz]);
 
   const reset = () => {

@@ -1,7 +1,7 @@
 const APP_ID = 'quizup-app-v1';
 
 const QuizService = {
-  decodeText: (html: any) => {
+  decodeText: (html: string) => {
     const txt = document.createElement('textarea');
     txt.innerHTML = html;
     return txt.value;
