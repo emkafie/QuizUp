@@ -3,6 +3,8 @@ import QuizService from './QuizService';
 
 export default function useQuiz() {
   const [user, setUser] = useState<any>(null);
+  const [categories, setCategories] = useState<any[]>([]);
+  const [selectedCategory, setSelectedCategory] = useState<any>(null);
   const [questions, setQuestions] = useState<any[]>([]);
   const [currentIndex, setCurrentIndex] = useState(0);
   const [answers, setAnswers] = useState<any[]>([]);
@@ -14,16 +16,30 @@ export default function useQuiz() {
     QuizService.clearState();
   }, []);
 
-  const startNewQuiz = async (userName: any) => {
+  const handleLogin = async (userName: string) => {
     setUser(userName);
+    setStatus('loading_categories');
+    try {
+      const data = await QuizService.fetchCategories();
+      setCategories(data);
+      setStatus('category');
+    } catch (err) {
+      console.error(err);
+      setStatus('login');
+    }
+  };
+
+  const handleCategorySelect = async (category: any) => {
+    setSelectedCategory(category);
     setStatus('loading');
     try {
-      const data = await QuizService.fetchQuestions();
+      const data = await QuizService.fetchQuestions(category.id);
       setQuestions(data);
-      setTimer(120);
+      setTimer(20);
       setStatus('active');
-    } catch {
-      setStatus('login');
+    } catch (err) {
+      console.error(err);
+      setStatus('category');
     }
   };
 
@@ -50,6 +66,7 @@ export default function useQuiz() {
     const saved = QuizService.loadState();
     if (saved && saved.status === 'active') {
       setUser(saved.user);
+      setSelectedCategory(saved.selectedCategory);
       setQuestions(saved.questions);
       setCurrentIndex(saved.currentIndex);
       setAnswers(saved.answers);
@@ -60,9 +77,9 @@ export default function useQuiz() {
 
   useEffect(() => {
     if (status === 'active') {
-      QuizService.saveState({ user, questions, currentIndex, answers, timer, status });
+      QuizService.saveState({ user, selectedCategory, questions, currentIndex, answers, timer, status });
     }
-  }, [user, questions, currentIndex, answers, timer, status]);
+  }, [user, selectedCategory, questions, currentIndex, answers, timer, status]);
 
   useEffect(() => {
     let interval: any;
@@ -84,7 +101,7 @@ export default function useQuiz() {
   };
 
   return {
-    state: { user, questions, currentIndex, answers, timer, status },
-    actions: { startNewQuiz, submitAnswer, reset }
+    state: { user, categories, questions, currentIndex, answers, timer, status, selectedCategory },
+    actions: {handleLogin, handleCategorySelect, submitAnswer, reset }
   };
 }

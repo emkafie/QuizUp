@@ -7,8 +7,14 @@ const QuizService = {
     return txt.value;
   },
 
-  fetchQuestions: async () => {
-    const response = await fetch('https://opentdb.com/api.php?amount=10&type=multiple');
+  fetchCategories: async () => {
+    const response = await fetch('https://opentdb.com/api_category.php');
+    const data = await response.json();
+    return data.trivia_categories;
+  },
+
+  fetchQuestions: async (categoryId: string) => {
+    const response = await fetch(`https://opentdb.com/api.php?amount=10&category=${categoryId}&type=multiple`);
     if (!response.ok) throw new Error('Gagal mengambil data kuis');
     const data = await response.json();
     return data.results || [];
