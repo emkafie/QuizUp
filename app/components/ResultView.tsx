@@ -9,12 +9,18 @@ const ResultView = ({ state, onReset }: ResultViewProps) => {
   const { user, answers, questions } = state;
   const correct = answers.filter((a: any) => a.isCorrect).length;
   const score = Math.round((correct / questions.length) * 100);
+  const achieve = (score: number) => {
+    if (score >= 80) return 'Luar Biasa';
+    if (score >= 60) return 'Bagus';
+    if (score >= 40) return 'Cukup';
+    return 'Perlu Belajar Lagi';
+  };
 
   return (
     <div className="min-h-screen bg-slate-50 flex items-center justify-center p-4">
       <div className="max-w-xl w-full bg-white rounded-3xl shadow-2xl p-10 border border-slate-100 text-center">
         <Award className="w-20 h-20 text-yellow-500 mx-auto mb-6" />
-        <h2 className="text-3xl font-bold text-slate-800 mb-2">Luar Biasa, {user}!</h2>
+        <h2 className="text-3xl font-bold text-slate-800 mb-2">{achieve(score)}, {user}!</h2>
         <p className="text-slate-500 mb-8">Anda telah menyelesaikan semua tantangan.</p>
 
         <div className="grid grid-cols-3 gap-4 mb-8">
