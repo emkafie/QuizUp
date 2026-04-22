@@ -3,7 +3,7 @@ import QuizService from '../features/quiz/QuizService';
 import { Timer } from 'lucide-react';
 
 const QuizView = ({ state, onAnswer }: { state: any, onAnswer: (answer: string) => void }) => {
-  const { questions, currentIndex, timer, user } = state;
+  const { questions, currentIndex, timer, user, selectedCategory } = state;
   const currentQ = questions[currentIndex];
   
   const options = useMemo(() => {
@@ -38,7 +38,7 @@ const QuizView = ({ state, onAnswer }: { state: any, onAnswer: (answer: string) 
         <div className="bg-white rounded-3xl shadow-xl overflow-hidden border border-slate-100">
           <div className="p-8 md:p-12 bg-slate-50/50 border-b border-slate-100">
             <span className="text-blue-600 font-bold text-xs uppercase tracking-widest mb-2 block">
-              {currentQ.category}
+              {selectedCategory?.name}
             </span>
             <h2 className="text-xl md:text-2xl font-bold text-slate-800 leading-relaxed">
               {QuizService.decodeText(currentQ.question)}

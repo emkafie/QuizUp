@@ -14,7 +14,7 @@ const LoginView = ({ onStart }: { onStart: (name: string) => void }) => {
         <form onSubmit={(e) => { e.preventDefault(); onStart(name); }} className="space-y-4">
           <input 
             type="text" 
-            className="w-full text-slate-800 px-4 py-3 border border-slate-200 rounded-xl focus:ring-2 focus:ring-blue-500 outline-none transition-all text-start text-lg"
+            className="w-full text-slate-800 px-4 py-3 border border-slate-200 rounded-xl focus:ring-2 focus:ring-blue-500 outline-none transition-all text-start text-md font-medium"
             placeholder="Hai, Siapa Namamu?"
             value={name}
             name="name"
